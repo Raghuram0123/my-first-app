@@ -3,5 +3,5 @@ app = Flask(__name__)
 
 @app.route("/")
 def home():
-    return "Hello my firdt web app"
+    return "Hello my first web application"
 app.run(host="0.0.0.0", port=5000)
