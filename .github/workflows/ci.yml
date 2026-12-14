@@ -4,6 +4,16 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
+      --uses: actions/checkout@v4
+cat > .github/workflows/ci.yml <<'EOF'
+name: CI
+on: [push]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
       - uses: actions/checkout@v4
-      - run: docker build -t hello-app .
-      - run: docker run --rm hello-app
+      - run : docker build -t hello-app
+    - run : docker run -d -p 5000:5000 hello-app
+    - run : sleep 5
+    - run : curl -f http://localhost:5000
