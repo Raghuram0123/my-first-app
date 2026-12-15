@@ -11,7 +11,7 @@ jobs:
       - name: Test the page text
         run: curl -f http://localhost:5000 | grep "Hello my first web application"
       - name: Log in to Docker Hub
-        run: echo "${{ secrets.DOCKERHUB_dckr_pat_fUoy9cYAvm19uk7AV--If9w2RAI }}" | docker login -u "${{ secrets.DOCKERHUB_raghuaam }}" --password-stdin
+        run: echo "${{ secrets.DOCKERHUB_dckr_pat_rDZGFOhtC3j6OyP8AlWpxL7_6A4}}" | docker login -u "${{ secrets.DOCKERHUB_raghuaam }}" --password-stdin
       - name: Push the image
         run: |
           docker tag hello-app ${{ secrets.DOCKERHUB_raghuaam }}/hello-app:latest
