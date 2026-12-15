@@ -14,5 +14,5 @@ jobs:
         run: echo "${{ secrets.DOCKERHUB_dckr_pat_fUoy9cYAvm19uk7AV--If9w2RAI }}" | docker login -u "${{ secrets.DOCKERHUB_raghuaam }}" --password-stdin
       - name: Push the image
         run: |
-          docker tag hello-app ${{ secrets.DOCKERHUB_USERNAME }}/hello-app:latest
-          docker push ${{ secrets.DOCKERHUB_USERNAME }}/hello-app:latest
+          docker tag hello-app ${{ secrets.DOCKERHUB_raghuaam }}/hello-app:latest
+          docker push ${{ secrets.DOCKERHUB_raghuaam }}/hello-app:latest
