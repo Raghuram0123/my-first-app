@@ -10,3 +10,9 @@ jobs:
       - run: sleep 5
       - name: Test the page text
         run: curl -f http://localhost:5000 | grep "Hello my first web application"
+      - name: Log in to Docker Hub
+        run: echo "${{ secrets.DOCKERHUB_TOKEN }}" | docker login -u "${{ secrets.DOCKERHUB_USERNAME }}" --password-stdin
+      - name: Push the image
+        run: |
+          docker tag hello-app ${{ secrets.DOCKERHUB_USERNAME }}/hello-app:latest
+          docker push ${{ secrets.DOCKERHUB_USERNAME }}/hello-app:latest
