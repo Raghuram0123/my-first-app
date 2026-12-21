@@ -1,2 +1,40 @@
-# my-first-app
-devops first project
+# My-first-app
+
+A Small Flask web app, containerised with Docker and tested and published by a Github Actions pipeline.
+
+## What it does 
+-Serves a page that says "Hello my first web application" on port 5000.
+-Runs in a docker container  (see 'Dockerfile').
+
+## CI pipeline (Git Action)
+
+on very push, '.github/workflows/ci.yml':
+1.checks out the code
+2.Builds the Docker image.
+3.Starts the container
+4.tests that the page responds and contains the expected text.
+logs in to Docker Hub using Github Secrets.
+pushed the image to docker hub.
+
+push, then build , then test, then publish. The Imangr is only published if the test  passes.
+
+## Run it yourself
+
+with Docker installed:
+ docker run --rm -p 5000:500 raghuaam/hello-app:latest
+then open http://localhost:5000.
+
+## Run it locally from source
+
+docker build -t hello-app .
+docker run --rm -p 5000:5000 hello-app
+
+## Tech
+
+python, Flask, Docker, gitHub Actions, Docker hb.
+
+## What I learned 
+
+-Reading CI logs to find falling steps(a missing COPY destination, a missing pipe in a test, wrong secret name).
+-keeping credentials in Github secrets, and revoking a token that was exposed by the mistake.
+-why dependency files are copied before app code, so Docker can cache layers.
