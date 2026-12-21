@@ -21,7 +21,7 @@ push, then build , then test, then publish. The Imangr is only published if the 
 ## Run it yourself
 
 with Docker installed:
- docker run --rm -p 5000:500 raghuaam/hello-app:latest
+ docker run --rm -p 5000:5000 raghuaam/hello-app:latest
 then open http://localhost:5000.
 
 ## Run it locally from source
