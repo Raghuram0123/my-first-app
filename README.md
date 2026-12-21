@@ -31,7 +31,7 @@ docker run --rm -p 5000:5000 hello-app
 
 ## Tech
 
-python, Flask, Docker, gitHub Actions, Docker hb.
+python, Flask, Docker, gitHub Actions, Docker hub.
 
 ## What I learned 
 
