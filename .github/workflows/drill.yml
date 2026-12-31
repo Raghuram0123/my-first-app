@@ -7,6 +7,6 @@ jobs:
     steps:
       - name: Get the code
         uses: actions/checkout@v4
-        - run: date
-        - run: test -f k8s/deployment.yaml
-        - run: grep "replicas" k8s/deployment.yaml
+      - run: date
+      - run: test -f k8s/deployment.yaml
+      - run: grep "replicas" k8s/deployment.yaml
