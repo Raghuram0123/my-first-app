@@ -46,3 +46,11 @@ python, Flask, Docker, gitHub Actions, Docker hub.
 ## Infrastructure (Terraform, practised separately)
 
 I practised provisioning an AWS EC2 instance with Terraform: a security group opening port 5000, and a user-data script that installs Docker and runs this image. I destroyed it after each test run.
+
+## Endpoints
+
+| Path | What it returns |
+|---|---|
+| `/` | Home page that explains the project and shows which container served the request |
+| `/health` | `{"status":"ok"}`, used by the CI test and usable as a Kubernetes health check |
+| `/info` | App name and hostname, which differs per container or pod |
