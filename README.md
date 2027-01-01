@@ -38,3 +38,11 @@ python, Flask, Docker, gitHub Actions, Docker hub.
 -Reading CI logs to find falling steps(a missing COPY destination, a missing pipe in a test, wrong secret name).
 -keeping credentials in Github secrets, and revoking a token that was exposed by the mistake.
 -why dependency files are copied before app code, so Docker can cache layers.
+
+## Kubernetes
+
+`k8s/deployment.yaml` is a Deployment that runs the published image with one replica. I tested it on a local minikube cluster and saw the pod recreated automatically after I deleted it.
+
+## Infrastructure (Terraform, practised separately)
+
+I practised provisioning an AWS EC2 instance with Terraform: a security group opening port 5000, and a user-data script that installs Docker and runs this image. I destroyed it after each test run.
