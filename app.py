@@ -8,7 +8,7 @@ PAGE = """<!doctype html>
 <head><title>my-first-app</title></head>
 <body style="font-family: sans-serif; max-width: 640px; margin: 40px auto;">
 <h1>Hello my first web application</h1>
-<p>A small Flask app, built and deployed as part of my DevOps practice project.</p>
+<p>A small Flask app, auto-deployed to AWS, built and deployed as part of my DevOps practice project.</p>
 <h2>How it gets here</h2>
 <ol>
 <li>Code is pushed to GitHub</li>
