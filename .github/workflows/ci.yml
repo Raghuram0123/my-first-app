@@ -18,3 +18,22 @@ jobs:
         run: |
           docker tag hello-app ${{ secrets.DOCKERHUB_USERNAME }}/hello-app:latest
           docker push ${{ secrets.DOCKERHUB_USERNAME }}/hello-app:latest
+
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Create a Kubernetes cluster
+        uses: helm/kind-action@v1
+      - name: Deploy the manifests
+        run: kubectl apply -f k8s/
+      - name: Wait for the rollout
+        run: kubectl rollout status deployment/hello-app --timeout=180s
+      - name: Smoke test through the Service
+        run: |
+          kubectl port-forward svc/hello-app 8080:80 &
+          sleep 5
+          curl -f http://localhost:8080/health | grep ok
+          curl -f http://localhost:8080/info
